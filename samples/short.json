@@ -1,0 +1,9 @@
+{
+  "program": "P",
+  "takes": {
+    "a": {"source": "甲 · 排练原声", "pattern": [80, 70], "repeat": 1},
+    "b": {"source": "乙 · 再录原声", "pattern": [90, 70], "repeat": 1},
+    "c": {"source": "丙 · 同值另录", "pattern": [80, 70], "repeat": 1},
+    "bed": {"source": "固定伴声", "pattern": [40], "repeat": 1}
+  }
+}
