@@ -10,6 +10,7 @@ from arrangement.revisions import RevisionNotFound, RevisionStore
 from arrangement.workbench import (render_draft_page, render_revision_page, submit_accompaniment_form,
                                    submit_draft_form)
 from delivery.archive import IssueArchive, IssueNotFound
+from delivery.patch import issue_patch_response
 from delivery.workbench import (issued_audio_response, render_issue_page, render_issued_mix_page,
                                 submit_issue_form)
 from recordings.catalog import SourceTakeNotFound, TakeCatalog
@@ -74,6 +75,8 @@ def _read(desk, path, query):
         return render_review_queue(desk.proofs, desk.decisions)
     if path == '/issue':
         return render_issue_page(desk.archive, query.get('proof', [''])[0], query.get('approval', [''])[0])
+    if path == '/issue/patch':
+        return issue_patch_response(desk.archive, query)
 
     location = _numbered_path(path)
     if location is None:

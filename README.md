@@ -37,6 +37,7 @@ python3 -B -m delivery.server --db demo.sqlite3 --port 8765
 | `proof_mix` | `POST /proofs`，字段 `revision`。`GET /proofs/{id}` 和 `/proofs/{id}/audio` | 同一修订返回同一固定稿号、实际 WAV、原布局和削顶清单。未知修订或固定稿返回 404。 |
 | `review_mix` | `GET /reviews` 或 `/reviews/{id}`。`POST /reviews/{id}`，字段 `kind`、`note` | `approve` 通过，`return` 退改且意见必填。`id` 是固定稿号。再次提交显示原决定，未知稿返回 404。 |
 | `issue` | `GET /issue` 或 `POST /issue`，提交字段 `proof`、`approval` | 核准必须是所提交固定稿的通过决定。空核准、退改、未知核准和串稿返回 409。未知固定稿返回 404。 |
+| `issue_patch` | `GET /issue/patch?old=1&new=2` | 交片页选两份同节目、同样值数的不同已签交片，下载只含变更声音、两版原号与 SHA-256 校验依据的补片。号码格式错 400，未知号 404，跨节目/不等长/同号 409。接班机办理见 HANDOFF.md。 |
 | `lookup` | `GET /issues/{id}` 和 `/issues/{id}/audio` | 历史交片清单和当时签存的 WAV。未知交片号返回 404。 |
 
 ## 正常回归与演示
